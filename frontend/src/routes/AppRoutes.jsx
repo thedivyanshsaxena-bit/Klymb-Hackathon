@@ -4,7 +4,6 @@ import LoginPage from "../pages/public/LoginPage";
 import RegisterPage from "../pages/public/RegisterPage";
 import UnauthorizedPage from "../pages/public/UnauthorizedPage";
 import DesignSystemPage from "../pages/shared/DesignSystemPage";
-import RoleDashboardShell from "../pages/shared/RoleDashboardShell";
 import PatientDashboard from "../pages/patient/PatientDashboard";
 import MyTokensPage from "../pages/patient/MyTokensPage";
 import DepartmentsPage from "../pages/patient/DepartmentsPage";
@@ -19,6 +18,10 @@ import DoctorAppointmentsPage from "../pages/doctor/DoctorAppointmentsPage";
 import NotificationsPage from "../pages/shared/NotificationsPage";
 import EmergencyHelpPage from "../pages/shared/EmergencyHelpPage";
 import CrowdIntelligencePage from "../pages/admin/CrowdIntelligencePage";
+import AdminDashboard from "../pages/admin/AdminDashboard";
+import AdminDepartmentsPage from "../pages/admin/AdminDepartmentsPage";
+import AdminUsersPage from "../pages/admin/AdminUsersPage";
+import AdminAuditLogsPage from "../pages/admin/AdminAuditLogsPage";
 import ProtectedRoute from "./ProtectedRoute";
 import { ROLES } from "../utils/constants";
 
@@ -137,6 +140,15 @@ export default function AppRoutes() {
         }
       />
 
+      {/* Admin Control Center (Phases 9–10) */}
+      <Route
+        path="/admin"
+        element={
+          <ProtectedRoute allowedRoles={[ROLES.ADMIN]}>
+            <AdminDashboard />
+          </ProtectedRoute>
+        }
+      />
       <Route
         path="/admin/crowd"
         element={
@@ -145,19 +157,31 @@ export default function AppRoutes() {
           </ProtectedRoute>
         }
       />
-
       <Route
-        path="/admin/*"
+        path="/admin/departments"
         element={
           <ProtectedRoute allowedRoles={[ROLES.ADMIN]}>
-            <RoleDashboardShell
-              title="Admin Control Center"
-              subtitle="Hospital-wide crowd intelligence, staff & audit logs"
-              nextPhaseNote="Phases 9–10 build the Crowd Heatmap, Rush Prediction, No-Show Analysis, Analytics Dashboard, Staff Management, and Audit Logs."
-            />
+            <AdminDepartmentsPage />
           </ProtectedRoute>
         }
       />
+      <Route
+        path="/admin/users"
+        element={
+          <ProtectedRoute allowedRoles={[ROLES.ADMIN]}>
+            <AdminUsersPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/admin/audit-logs"
+        element={
+          <ProtectedRoute allowedRoles={[ROLES.ADMIN]}>
+            <AdminAuditLogsPage />
+          </ProtectedRoute>
+        }
+      />
+      <Route path="/admin/*" element={<Navigate to="/admin" replace />} />
 
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
