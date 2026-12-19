@@ -30,6 +30,8 @@ export const env = {
     user: process.env.DB_USER || "root",
     password: process.env.DB_PASSWORD || "",
     database: process.env.DB_NAME || "mediqueue_db",
+    ssl: process.env.DB_SSL === "true",
+    sslCaPath: process.env.DB_SSL_CA || "",
   },
   jwt: {
     secret: jwtSecret || "dev_only_fallback_secret_change_in_env",

@@ -8,6 +8,9 @@ import { errorHandler, notFoundHandler } from "./middleware/errorHandler.js";
 
 const app = express();
 
+// Trust first reverse proxy (Render, Railway, etc.) so rate limiting & req.ip work accurately
+app.set("trust proxy", 1);
+
 // Security headers
 app.use(helmet());
 
