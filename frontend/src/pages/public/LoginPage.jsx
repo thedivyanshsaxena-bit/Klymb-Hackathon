@@ -7,6 +7,35 @@ import { getRoleHomePath, useAuth } from "../../context/AuthContext";
 import { useToast } from "../../context/ToastContext";
 import { getApiErrorMessage } from "../../services/api";
 
+// Local college-project demo accounts created by `npm run db:seed`
+const DEMO_ACCOUNTS = [
+  {
+    label: "Patient",
+    email: "patient@mediqueue.demo",
+    password: "Patient@1234",
+  },
+  {
+    label: "Receptionist",
+    email: "reception@mediqueue.demo",
+    password: "Reception@1234",
+  },
+  {
+    label: "Doctor (General)",
+    email: "ananya.sharma@mediqueue.demo",
+    password: "Doctor@1234",
+  },
+  {
+    label: "Doctor (Cardiology)",
+    email: "rohan.mehta@mediqueue.demo",
+    password: "Doctor@1234",
+  },
+  {
+    label: "Admin",
+    email: "admin@mediqueue.demo",
+    password: "Admin@1234",
+  },
+];
+
 export default function LoginPage() {
   const { login } = useAuth();
   const { showToast } = useToast();
@@ -93,12 +122,36 @@ export default function LoginPage() {
           </Link>
         </p>
 
-        <div className="rounded-xl bg-surface-muted/70 border border-subtle p-3 text-[11px] text-muted space-y-1">
-          <p className="font-semibold text-main">Seeded Demo Accounts (after db:seed):</p>
-          <p>Patient: <code>patient@mediqueue.demo</code> / <code>Patient@1234</code></p>
-          <p>Reception: <code>reception@mediqueue.demo</code> / <code>Reception@1234</code></p>
-          <p>Doctor: <code>ananya.sharma@mediqueue.demo</code> / <code>Doctor@1234</code></p>
-          <p>Admin: <code>admin@mediqueue.demo</code> / <code>Admin@1234</code></p>
+        <div className="rounded-xl bg-surface-muted/70 border border-subtle p-3.5 text-xs text-muted space-y-2.5">
+          <div>
+            <p className="font-semibold text-main">
+              Quick-Fill Demo Accounts (local testing after <code>npm run db:seed</code>)
+            </p>
+            <p className="text-[11px] mt-0.5">
+              Click any role below to auto-fill email and password, then click Sign In.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+            {DEMO_ACCOUNTS.map((acct) => (
+              <button
+                key={acct.email}
+                type="button"
+                onClick={() => {
+                  setEmail(acct.email);
+                  setPassword(acct.password);
+                  setError("");
+                }}
+                className="text-left rounded-lg border border-subtle bg-surface px-2.5 py-2 hover:border-primary/50 hover:bg-primary-soft/40 transition focus:outline-none focus:ring-2 focus:ring-primary/30"
+              >
+                <span className="block font-semibold text-main text-[11px]">
+                  {acct.label}
+                </span>
+                <span className="block text-[10px] text-muted truncate">
+                  {acct.email}
+                </span>
+              </button>
+            ))}
+          </div>
         </div>
       </form>
     </AuthLayout>
